@@ -566,6 +566,12 @@ Two ways a `--random-short` run can end without posting, both seen on 2026-10-08
   YouTube's duration is under half the CSV's — a merely stale value, like `gY_wU9Pj8ts`
   listed at 1291 s but served at 820 s, still passes — and discards any download whose
   probed length is more than 10% short of YouTube's duration or the trim target.
+- **A video YouTube no longer serves.** "This video is unavailable" or "removed for
+  violating YouTube's Terms of Service" fails on every draw. Such rows are marked
+  `unavailable` in the CSV's optional sixth column, `Status`, and `--random-short` skips
+  them; clear the cell to put a row back. Marked on 2026-12-02: `iXI4RQ7vrH4` (017 SIKKIM
+  Stories), `d6fMr8xD374` (072a CHADOR CONDOM COFFEESHOP), `DqhK5Mm4Ido` (072b KOPFTUCH
+  PARISER KAFFEEHAUS) and `1pUDVop1Cm8` (Base Camp Everest).
 
 ### Long videos: post the first 30 minutes
 

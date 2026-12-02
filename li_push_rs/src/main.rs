@@ -927,6 +927,13 @@ async fn main() {
                 .to_string()
         };
 
+        // Optional 6th column "Status": rows marked `unavailable` (video removed,
+        // private or taken down on YouTube) stay in the CSV for the record but
+        // are never picked — they failed every draw until marked (2026-12-02).
+        let is_unavailable = |fields: &[String]| -> bool {
+            fields.get(5).map_or(false, |s| s.trim().eq_ignore_ascii_case("unavailable"))
+        };
+
         // First pass: collect the IDs of every NON-short (full-length) row.
         // Some short rows in the CSV mistakenly reuse a full video's ID (the
         // "the OTHER EYE" / "🌝oo🌚" bug — a 15s short pointing at a 30-min,
@@ -947,7 +954,7 @@ async fn main() {
         let mut candidates: Vec<(String, String, u64, String)> = Vec::new(); // (id, title, duration, original_url)
         for line in csv_data.lines().skip(1) {
             let fields = parse_csv_line(line);
-            if fields.len() >= 5 && fields[4].trim() == "yes" {
+            if fields.len() >= 5 && fields[4].trim() == "yes" && !is_unavailable(&fields) {
                 let title = fields[0].to_string();
                 let original_url = fields[1].trim().to_string();
                 let duration: u64 = fields[3].trim().parse().unwrap_or(0);
@@ -978,7 +985,7 @@ async fn main() {
             );
             for line in csv_data.lines().skip(1) {
                 let fields = parse_csv_line(line);
-                if fields.len() >= 5 && fields[4].trim() != "yes" {
+                if fields.len() >= 5 && fields[4].trim() != "yes" && !is_unavailable(&fields) {
                     let id = id_of(&fields[2]);
                     if id.is_empty() || uploaded_ids.contains(&id) {
                         continue;
