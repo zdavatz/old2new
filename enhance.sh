@@ -467,6 +467,24 @@ download_video() {
     TIMING_DOWNLOAD=$((DL_END - DL_START))
     DL_SIZE_MB=$(du -m "$INPUT" | cut -f1)
     echo "Downloaded ${DL_SIZE_MB} MB in ${TIMING_DOWNLOAD}s"
+
+    # The download must cover YouTube's duration: everything downstream (frame
+    # counts, gap check) measures against the downloaded file, so a truncated
+    # download is enhanced and uploaded as if complete. 2026-03: 045a SIBERIA
+    # (584s of 1775s) and 070c KMARA (448s of 1757s) went out that way.
+    local YT_DUR GOT_DUR
+    # shellcheck disable=SC2086
+    YT_DUR=$(yt-dlp $YTDLP_RC --print duration --no-download $COOKIES_OPT "$URL" 2>/dev/null | head -1 || true)
+    GOT_DUR=$(ffprobe -v quiet -show_entries format=duration -of csv=p=0 "$INPUT" 2>/dev/null || true)
+    if [[ "$YT_DUR" =~ ^[0-9.]+$ && "$GOT_DUR" =~ ^[0-9.]+$ ]]; then
+        if python3 -c "import sys; sys.exit(0 if float('$GOT_DUR') < float('$YT_DUR') * 0.95 else 1)"; then
+            echo "ERROR: downloaded file is ${GOT_DUR%.*}s but YouTube reports ${YT_DUR%.*}s -- truncated download. Removing it; rerun to retry."
+            rm -f "$INPUT"
+            exit 1
+        fi
+    else
+        echo "  Warning: could not verify download length (YouTube: '${YT_DUR}', file: '${GOT_DUR}')"
+    fi
     echo
 }
 

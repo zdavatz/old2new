@@ -25,6 +25,27 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 JSON_DIR="$SCRIPT_DIR/json"
 
+# Resolve a pipeline binary (given as <crate>/target/release/<name>) to a Linux
+# x86-64 build. Prefers the cross-compiled <crate>/target/x86_64-unknown-linux-gnu/release/<name>
+# (built on macOS with `cargo zigbuild --release --target x86_64-unknown-linux-gnu.2.35`),
+# else the native build if it is an ELF file. Prints nothing and fails otherwise:
+# on a Mac, target/release holds Mach-O binaries, and restart.sh's glibc fallback
+# (`ldd ... | grep "not found"`) does not catch those, so they used to be deployed
+# and silently fail to start.
+linux_bin() {
+    local rel="$1" crate name cand
+    crate="${rel%%/target/*}"
+    name="$(basename "$rel")"
+    for cand in "$SCRIPT_DIR/$crate/target/x86_64-unknown-linux-gnu/release/$name" "$SCRIPT_DIR/$rel"; do
+        if [[ -f "$cand" ]] && file -b "$cand" | grep -q '^ELF 64-bit.*x86-64'; then
+            echo "$cand"
+            return 0
+        fi
+    done
+    echo "  WARNING: no Linux x86-64 build of $name — skipped (cargo zigbuild --release --target x86_64-unknown-linux-gnu.2.35 in $crate)" >&2
+    return 1
+}
+
 # ============================================================
 # Parse global options
 # ============================================================
@@ -68,9 +89,9 @@ while [[ $# -gt 0 ]]; do
 
             # Upload binaries
             for bin in status_server_rs/target/release/status_server status_server_rs/target/release/rebalance_calc status_server_rs/target/release/frame_gap_check status_server_rs/target/release/enhance status_server_rs/target/release/gpu_scheduler status_server_rs/target/release/preparer youtube_upload_rs/target/release/youtube_upload; do
-                if [[ -f "$SCRIPT_DIR/$bin" ]]; then
+                if src=$(linux_bin "$bin"); then
                     bname=$(basename "$bin")
-                    $UPD_SCP "$SCRIPT_DIR/$bin" root@"$UPD_HOST":/root/${bname}.new 2>/dev/null
+                    $UPD_SCP "$src" root@"$UPD_HOST":/root/${bname}.new 2>/dev/null
                     echo "  $bname uploaded"
                 fi
             done
@@ -121,9 +142,9 @@ if pgrep -x status_server > /dev/null; then echo "status_server restarted"; else
 
                 # Upload Rust binaries as .new (won't replace running binary)
                 for bin in status_server_rs/target/release/status_server status_server_rs/target/release/rebalance_calc status_server_rs/target/release/frame_gap_check status_server_rs/target/release/enhance status_server_rs/target/release/gpu_scheduler status_server_rs/target/release/preparer youtube_upload_rs/target/release/youtube_upload; do
-                    if [[ -f "$SCRIPT_DIR/$bin" ]]; then
+                    if src=$(linux_bin "$bin"); then
                         bname=$(basename "$bin")
-                        $SOFT_SCP "$SCRIPT_DIR/$bin" root@"$SOFT_HOST":/root/${bname}.new 2>/dev/null
+                        $SOFT_SCP "$src" root@"$SOFT_HOST":/root/${bname}.new 2>/dev/null
                         echo "  $bname uploaded (.new)"
                     fi
                 done
@@ -218,8 +239,8 @@ if pgrep -x status_server > /dev/null; then echo "status_server restarted"; else
             # Find local binary
             SWAP_LOCAL=""
             for dir in status_server_rs/target/release youtube_upload_rs/target/release; do
-                if [[ -f "$SCRIPT_DIR/$dir/$SWAP_BIN" ]]; then
-                    SWAP_LOCAL="$SCRIPT_DIR/$dir/$SWAP_BIN"
+                if [[ -f "$SCRIPT_DIR/$dir/$SWAP_BIN" || -f "$SCRIPT_DIR/${dir%/release}/x86_64-unknown-linux-gnu/release/$SWAP_BIN" ]]; then
+                    SWAP_LOCAL=$(linux_bin "$dir/$SWAP_BIN") || exit 1
                     break
                 fi
             done
@@ -310,9 +331,9 @@ except:
             $UPD_SCP "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/multi_gpu_queue.sh" "$SCRIPT_DIR/restart.sh" root@"$UPD_HOST":/root/ 2>/dev/null
             echo "  Scripts uploaded"
             for bin in status_server_rs/target/release/status_server status_server_rs/target/release/rebalance_calc status_server_rs/target/release/frame_gap_check status_server_rs/target/release/enhance status_server_rs/target/release/gpu_scheduler status_server_rs/target/release/preparer youtube_upload_rs/target/release/youtube_upload; do
-                if [[ -f "$SCRIPT_DIR/$bin" ]]; then
+                if src=$(linux_bin "$bin"); then
                     bname=$(basename "$bin")
-                    $UPD_SCP "$SCRIPT_DIR/$bin" root@"$UPD_HOST":/root/${bname}.new
+                    $UPD_SCP "$src" root@"$UPD_HOST":/root/${bname}.new
                     echo "  $bname uploaded"
                 fi
             done
@@ -1379,8 +1400,8 @@ echo "  Scripts deployed"
 
 # Rust binaries
 for bin in status_server_rs/target/release/status_server status_server_rs/target/release/rebalance_calc status_server_rs/target/release/frame_gap_check status_server_rs/target/release/enhance status_server_rs/target/release/gpu_scheduler status_server_rs/target/release/preparer youtube_upload_rs/target/release/youtube_upload; do
-    if [[ -f "$SCRIPT_DIR/$bin" ]]; then
-        $SCP "$SCRIPT_DIR/$bin" root@"$SSH_HOST":/root/ 2>/dev/null
+    if src=$(linux_bin "$bin"); then
+        $SCP "$src" root@"$SSH_HOST":/root/ 2>/dev/null
         echo "  $(basename $bin) deployed"
     fi
 done
