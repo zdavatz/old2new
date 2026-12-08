@@ -566,6 +566,11 @@ Two ways a `--random-short` run can end without posting, both seen on 2026-10-08
   YouTube's duration is under half the CSV's — a merely stale value, like `gY_wU9Pj8ts`
   listed at 1291 s but served at 820 s, still passes — and discards any download whose
   probed length is more than 10% short of YouTube's duration or the trim target.
+  When that guard fires, look for the row's title in `csv/davaz_enhanced_complete.csv`
+  before marking anything: on 2026-12-08 "045a SIBERIA YOU ARE MY LIMIT" pointed at
+  `TyEc6Q0eOt4`, a 584 s partial upload listed there as *nicht zugeordnet*, while the
+  full 1775 s Enhanced 4K upload `U03DKEq8X3A` sat in the *zugeordnet* row — the fix was
+  to repoint the row, not to mark it unavailable.
 - **A video YouTube no longer serves.** "This video is unavailable" or "removed for
   violating YouTube's Terms of Service" fails on every draw. Such rows are marked
   `unavailable` in the CSV's optional sixth column, `Status`, and `--random-short` skips
