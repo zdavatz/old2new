@@ -2,7 +2,7 @@ title,original,enhanced,dur_orig,dur_enh,y_orig,y_enh,fix_gamma,verdict
 001a THE OTHER EYE - E,WBsY8GGMOBE,YZx82_OyGXw,1774,1774,112.4,110.9,1.016,ok
 005 pf-ERDE am HIMMEL,4_-BxRL1vFs,r2WJIA-72yk,977,977,82.2,81.8,1.005,ok
 004 WORKS in PROGRESS,Hqa_G12v0Bw,6PuT1n4QfcU,1732,1732,72.9,71.7,1.014,ok
-006 MTV2 Window on Europe -- Európa Ablak 4x,g0gegr5Y9BU,jTJ0OzWu7PE,657,120,108.9,127.2,,duration mismatch
+006 MTV2 Window on Europe -- Európa Ablak 4x,g0gegr5Y9BU,jTJ0OzWu7PE,657,120,108.9,118.9,,duration mismatch
 001b MAS SZEMMEL - H,FaRUcjDYZis,Jx7AP9-jaCA,1758,1758,112.7,111.9,1.009,ok
 006 MTV2 Window on Europe -- Európa Ablak,rX4ADnOa3G4,MVi0fWh_g5Y,657,657,110.2,108.9,1.014,ok
 009 ChickenPick,JXir0H9XPzY,yMH0yIqRfKo,750,750,65.7,65.9,0.998,ok
@@ -33,18 +33,18 @@ title,original,enhanced,dur_orig,dur_enh,y_orig,y_enh,fix_gamma,verdict
 049a Liebe Anna - E,KHRHsyGIRlI,iXs-sL-Sf8w,2032,2032,114.9,115.1,0.998,ok
 049b Liebe Anna - D,t6YvdmcGdo8,PGt9Mb3hRTE,2041,2041,110.0,110.0,1.000,ok
 049c Liebe Anna - H,UExLHdyGfwA,5J00iElePW8,2020,2020,115.3,115.0,1.002,ok
-052ab ITZHAK FREY / Gedanken zur Gründung des Slowakischen Staates - D,28sD05dtKzE,cbbqvaYFsLo,45,45,108.3,108.0,1.002,ok
-052ac ITZHAK FREY / Gedanken zum Antisemitismus in der Schweiz - D,1OGG_98oRqY,HKvHtCek8Ic,77,77,112.2,111.2,1.010,ok
+052ab ITZHAK FREY / Gedanken zur Gründung des Slowakischen Staates - D,28sD05dtKzE,cbbqvaYFsLo,45,45,99.0,98.7,1.003,ok
+052ac ITZHAK FREY / Gedanken zum Antisemitismus in der Schweiz - D,1OGG_98oRqY,HKvHtCek8Ic,77,77,107.7,107.2,1.005,ok
 052a  Itzhak  Frey & Sohn - D,wxJ7SGgb42c,aJyIakn9Sbk,1936,1936,111.4,110.9,1.006,ok
-052ad ITZHAK FREY / Gedanken zu Gebildeten Menschen / Erdbeben / FC Barcelona - D,B3p6iPx0EM0,lZio59r1fbE,84,15,124.6,63.8,,duration mismatch
-052af David Frey / Kindheitserinnerungen,aV-BtCv_vzs,vERRoJWRv18,37,37,86.5,85.1,1.014,ok
+052ad ITZHAK FREY / Gedanken zu Gebildeten Menschen / Erdbeben / FC Barcelona - D,B3p6iPx0EM0,lZio59r1fbE,84,15,107.2,84.1,,duration mismatch
+052af David Frey / Kindheitserinnerungen,aV-BtCv_vzs,vERRoJWRv18,37,37,77.3,76.0,1.014,ok
 "050c BORN to MOVE / X-treams, X-dreams - K/Hsub",WwHJW39JqPk,GtRP5bFFY90,3067,3067,115.1,114.0,1.012,ok
 "050a BORN to MOVE / X-treams, X-dreams - Kazakhstan",aUg2dv4XXgM,F_jtAQxN9I0,5828,5828,113.2,112.1,1.012,ok
 052b Itzhak Frey & Son - D/Esub,zPTk4BzdBu8,wsDFrKb6ymw,1945,1945,111.8,111.8,1.000,ok
 053b  JASMINE and OLIVES - Hsub,OiVFgnVqVpk,ZEOjQBUTa90,1288,1288,108.8,108.6,1.003,ok
 053a / JASMINE and OLIVES,I-W2hJc6q1U,znKC0bKXnA0,1596,1596,105.3,104.5,1.008,ok
-054ca / zwölf sekunden zensur HUMUS for HAMAS,DR9rSeRX8ug,r9YCkV13wto,40,41,77.4,77.0,1.005,ok
-054b HUMUS for HAMAS - Arabic/Hsub,9lZDEOnRgSU,7I4ZBIPdyu4,3200,3131,109.8,110.9,0.988,ok
+054ca / zwölf sekunden zensur HUMUS for HAMAS,DR9rSeRX8ug,r9YCkV13wto,40,41,80.5,80.4,1.001,ok
+054a / HUMUS for HAMAS / Gaza Strip - Arabic/Esub,G9Whw4gJCeY,7I4ZBIPdyu4,3131,3131,111.9,110.9,1.011,ok
 054a / HUMUS for HAMAS / Gaza Strip - Arabic/Esub,G9Whw4gJCeY,7I4ZBIPdyu4,3131,3131,111.9,110.9,1.011,ok
 061a / TOLBACHIK - Ludmilla's Volcano - E,uFI77oD4K_k,XbvXjdYO-UI,928,928,92.3,93.9,0.983,ok
 059b / KRAPIVNAJA - LOST in TRANSITION - R/Hsub,yRT12zdB0V4,OnkDQ1TiitA,1433,1433,89.1,88.3,1.009,ok
@@ -52,7 +52,7 @@ title,original,enhanced,dur_orig,dur_enh,y_orig,y_enh,fix_gamma,verdict
 060b / LAZAC ÉS MACKO / PARADICSOM - R/Hsub,7qQ47AhQca4,9TtrreTqq0s,1753,1753,121.7,120.3,1.016,ok
 066 / The BEATLES in GEORGIA - Georgian/Esub,3teIj0Rttzg,EE-hwKUwHeE,417,417,104.1,103.8,1.003,ok
 063 HARD TALK /  Biene und Mensch - D,aNzqomzOaUo,iGSvOPvPCJo,391,391,107.2,106.2,1.010,ok
-067 / SOMETHING to SAY to the WORLD - Bests from Lis out of Kenya,V1k1xyzaGzY,6ovCHUIpbno,220,220,116.7,114.5,1.024,ok
+067 / SOMETHING to SAY to the WORLD - Bests from Lis out of Kenya,V1k1xyzaGzY,6ovCHUIpbno,220,220,120.5,118.9,1.018,ok
 068 / SEX on the STEPS - Yellow Mountains,cgHVbxV64VU,sE0QFAuf190,1900,1900,103.5,102.2,1.014,ok
 070b / KMARA - GENUG! / ROSEN-REVOLUTION - G/R/D,hH_E66CkUjQ,YpV4TucVImY,1757,1757,88.5,87.9,1.006,ok
 070c / KMARA - ELÉG! / ROZSAS FORRADALOM,qSgiCb2aJa4,vHI2VvwFgSQ,1757,448,85.6,82.6,,duration mismatch
@@ -65,7 +65,7 @@ title,original,enhanced,dur_orig,dur_enh,y_orig,y_enh,fix_gamma,verdict
 074c / ЗАВЕЩАНИЕ / ЕВГЕНИЮ БУРАКУ - R,v27m8UT4w0M,OcZPE7Gx0Cw,2059,2059,98.4,98.6,0.997,ok
 079a Iran / HANDSHAKE -- sometimes KISSES - Farsi/Esub,n4Vn38iOsw0,H7otaCwYGfY,906,907,114.5,113.8,1.008,ok
 077a / Republic of Georgia / WHERE GOD LANDED - R/G/A/O/Esub,q_UgL0Pbet8,vjPiwPzTTjU,3871,3871,115.4,114.5,1.010,ok
-080 / Zhou Tie Hai / MR. CAMEL - Chinese/English,n8nej0rLYG4,ZDyIwNFQdNo,667,667,127.6,127.2,1.005,ok
+"Suchen, Schnüffeln, Scharren... Zupacken",-wKR0jcUVMU,ZDyIwNFQdNo,1140,667,92.4,127.2,,duration mismatch
 081a / ZENG FANZHI / meat and mask - Chinese/Esub,35EDsDp4aI0,fwZNxa2ZofE,591,591,120.5,121.6,0.988,ok
 081b / ZENG FANZHI / EMBER és FENEDAD - Chinese/Hsub,AWblTn9NeBQ,EbSLJ5hThSM,592,593,119.5,122.1,0.971,ok
 082a / Syria / DEIR ez-ZOR دير الزور / CAMELS for BABIES - Arabic/Esub,1iN1Fvei5Jk,WYflmblHs9E,847,848,117.3,117.3,1.000,ok
@@ -74,66 +74,66 @@ title,original,enhanced,dur_orig,dur_enh,y_orig,y_enh,fix_gamma,verdict
 077b / Republik Georgien / FUSSTRITTE GOTTES - R/G/A/O/Dsub,cWGbmkCvGHA,8Dkr7t65k5Q,3871,3871,115.6,115.2,1.005,ok
 077c / Grúz Köztársaság / Ahol Isten Leszállt - Hsub,l8szkLe2eiM,3G7etaHUS44,3876,3876,113.9,113.1,1.009,ok
 084 South Korea / Penis Parc - Korean/Esub,lBtqIR7eu5A,Aelug9G8qLg,517,517,99.4,98.3,1.011,ok
-085a / 50 tons of wild life - Kenya,AjiFJbsRYyg,IQd5tL7N6Lc,205,205,152.8,153.0,0.998,ok
-089 / Sberbank Kyiv,gJe-iNomJLk,ZP4QMd557z0,231,231,106.2,106.5,0.997,ok
+085a / 50 tons of wild life - Kenya,AjiFJbsRYyg,IQd5tL7N6Lc,205,205,161.4,161.7,0.996,ok
+089 / Sberbank Kyiv,gJe-iNomJLk,ZP4QMd557z0,231,231,109.0,108.9,1.002,ok
 085 c / Maasai People,bnbaapXPOjg,eVr9mpzWlYc,1138,1139,105.5,106.4,0.991,ok
 "088 / Ukraine's Maidan, Kyiv",uew-t12ZP5Q,3Bv5VXtuPiI,782,486,103.7,105.9,,duration mismatch
-"092 / Tatra Tram in Kyiv, Ukraine",g_ynBcYgNoM,6v76fsb8jes,414,187,96.9,96.1,,duration mismatch
+"092 / Tatra Tram in Kyiv, Ukraine",g_ynBcYgNoM,6v76fsb8jes,414,187,96.9,94.6,,duration mismatch
 085 DEER VISION - Kenya,EywN1gXXrAQ,KYXcpSVkhJ4,1719,1719,119.2,117.8,1.016,ok
 091 / Dinner at Natasha and Petro,CM_Qhcpc1us,uoIxmJeb6Kg,492,492,109.2,108.8,1.004,ok
-1997 HAND OVER,R4bK1jJSfQc,ibzy77-a-2A,14,14,89.3,88.6,1.007,ok
+1997 HAND OVER,R4bK1jJSfQc,ibzy77-a-2A,14,14,79.9,79.0,1.010,ok
 "093 / Karpfen and Mirage, Winniza, Ukraine",HcWVqIwrBE4,x-HQL07mzVA,788,788,114.4,113.4,1.011,ok
-094 / Welcome to Ukraine,Tg8RccQYnPA,TzMvazqITUk,286,286,107.8,107.1,1.008,ok
-90 / Heavenly Private Papamobil,hYvlNNcPPEI,0s3BrKzmNsg,164,164,115.4,113.6,1.020,ok
+094 / Welcome to Ukraine,Tg8RccQYnPA,TzMvazqITUk,286,286,105.1,104.4,1.008,ok
+90 / Heavenly Private Papamobil,hYvlNNcPPEI,0s3BrKzmNsg,164,164,116.4,109.8,1.073,too dark
 86c / Baboons out of Kenya,Oy6C9xa-IkQ,rqZoxtXql9E,376,376,103.0,102.2,1.008,ok
-?🎞?🎥?,J42Hm1gVt_U,BmePQu4Vs6A,15,15,52.6,52.1,1.006,ok
-At natives deep inside Kamchatka,qnQMFzoMsHA,N1ZiC_cgKHs,15,15,45.6,44.3,1.017,ok
+?🎞?🎥?,J42Hm1gVt_U,BmePQu4Vs6A,15,15,65.8,65.1,1.008,ok
+At natives deep inside Kamchatka,qnQMFzoMsHA,N1ZiC_cgKHs,15,15,61.2,60.5,1.008,ok
 Base Camp Everest – Top of the world,aefe1fn7Kf0,1pUDVop1Cm8,1051.68,,,,,error: ERROR: [youtube] 1pUDVop1Cm8: This video is unavailable
-"ACCORDION LESSON, DPRK",AkAtP0oKCMs,NywefhQNLlE,215,216,112.7,112.4,1.003,ok
-Bei meiner Ehre…,aqs-jHb2pnk,v7LCs1oi448,15,15,87.2,87.0,1.002,ok
+"ACCORDION LESSON, DPRK",AkAtP0oKCMs,NywefhQNLlE,215,216,116.1,115.1,1.010,ok
+Bei meiner Ehre…,aqs-jHb2pnk,v7LCs1oi448,15,15,79.0,78.1,1.009,ok
 ARCHITECTURE of a TRIAL,Z3JLO-Vpk5U,zBf7_L8FIvs,1281,1281,69.2,70.0,0.991,ok
-"BRUSH PAINTING, DPRK",sIK1U7gS-tw,1YiVtv_Kfww,58,58,89.8,89.5,1.003,ok
+"BRUSH PAINTING, DPRK",sIK1U7gS-tw,1YiVtv_Kfww,58,58,87.9,87.6,1.004,ok
 A TESTAMENTUM – Yevgenyi Burak,dOF5NTLfmn0,aoxjEktqruo,2059,2060,97.5,97.2,1.003,ok
-CABBAGE NETWORK,P5eG6xQ1gJg,Xi2HpIz0Km8,15,15,91.2,90.8,1.005,ok
+CABBAGE NETWORK,P5eG6xQ1gJg,Xi2HpIz0Km8,15,15,52.5,52.5,1.001,ok
 BHUTAN LIVE,Q9VKZeHaUIc,oss3TV8iTfw,2540,2540,106.0,105.0,1.010,ok
-COME WITH ME,fwSfBzIftJI,f9p8OC51L9c,15,15,78.7,77.5,1.013,ok
-CROSS BORDERS,RTcR_xd9S_I,c7Pk8lso6AA,15,15,90.0,89.3,1.008,ok
+COME WITH ME,fwSfBzIftJI,f9p8OC51L9c,15,15,73.5,72.6,1.010,ok
+CROSS BORDERS,RTcR_xd9S_I,c7Pk8lso6AA,15,15,82.0,80.9,1.012,ok
 BUDAPEST diary,8wqZivWVLZs,b5OT2KCWapY,2344,2043,104.7,108.1,,duration mismatch
-CUTTING-EDGE,QPQyVHtCyho,tiaduUWvu_k,15,15,87.5,84.7,1.031,ok
-DON'T LOOK HERE,TPxRCZqsrPo,_XCeF_E9Pmo,15,15,47.8,48.5,0.991,ok
+CUTTING-EDGE,QPQyVHtCyho,tiaduUWvu_k,15,15,72.5,70.5,1.023,ok
+DON'T LOOK HERE,TPxRCZqsrPo,_XCeF_E9Pmo,15,15,67.6,67.8,0.997,ok
 BLUEPRINTS of LIFE,tljAVZCj6lw,gMSy6_iTGZA,3601,3601,95.8,94.9,1.009,ok
-DPRK / 37th floor - Pyongyang,6JCZA5BMpg0,R6F-ie6gQiE,119,119,122.3,125.1,0.969,ok
-DPRK / DRAMA CLASS,pdya9ZzlGhg,ghUf1WlCvZg,87,87,99.3,98.4,1.009,ok
-DPRK / GAYAGEUM - concert zither,0RRuKv3u7dU,lLNFpEBOaIE,227,228,101.0,99.2,1.019,ok
-DPRK / Guns and Cherry Blossoms,rNtr5Y7Yaok,mgiCufz-q4E,111,112,133.0,134.1,0.988,ok
+DPRK / 37th floor - Pyongyang,6JCZA5BMpg0,R6F-ie6gQiE,119,119,131.1,132.2,0.988,ok
+DPRK / DRAMA CLASS,pdya9ZzlGhg,ghUf1WlCvZg,87,87,99.7,99.1,1.006,ok
+DPRK / GAYAGEUM - concert zither,0RRuKv3u7dU,lLNFpEBOaIE,227,228,99.2,98.8,1.005,ok
+DPRK / Guns and Cherry Blossoms,rNtr5Y7Yaok,mgiCufz-q4E,111,112,128.6,128.9,0.997,ok
 DAS TESTAMENT - Yevgenyi Burak,-eTyUFV-KB8,ZL4fpsfZ9KQ,2055,2056,94.8,95.8,0.990,ok
 "DPRK / Dongan - Pyongyang, uncensored footage",BXdKRjSVsvg,oR6dNEbBMDk,1187,1187,143.9,141.2,1.033,ok
-DPRK / KIM DYNASTY - teaching method,5AdE5zNRq6w,YyxnEtDf3G4,53,54,99.1,99.8,0.993,ok
-DPRK / KIM JONG IL / moviemaker - all about love,nIjgA9_9tgM,KLCqrlGWOnE,158,158,62.0,60.7,1.015,ok
+DPRK / KIM DYNASTY - teaching method,5AdE5zNRq6w,YyxnEtDf3G4,53,54,98.8,98.9,0.999,ok
+DPRK / KIM JONG IL / moviemaker - all about love,nIjgA9_9tgM,KLCqrlGWOnE,158,158,63.4,61.9,1.017,ok
 CHINA / CCTV - PORTRAIT of JÜRG DA VAZ,R2zxpDOmjfA,euDJXk6hC80,3046,3046,69.3,68.2,1.012,ok
 DPRK / Overland from Panmunjon to Pyongyang,PVSGvKb2pzU,M_DZeS67Wy8,359,359,122.2,122.9,0.992,ok
 DPRK / Pyongyang Metro,-x_aIkSrXFw,mUHM3XTG8yA,391,391,89.2,87.6,1.016,ok
-DPRK / Swiss Yodeling over Pyongyang,4sgXo0I4uTI,u0JhthQKRhY,143,143,114.7,114.3,1.004,ok
-DPRK / TRADITIONAL DANCE,y81sU3NL3Fo,rKXO40z_6P4,62,62,112.4,112.7,0.997,ok
-"DRAWING PRACTISE, DPRK",lCpwATzkfMA,WDUOdzD7iR0,117,117,102.8,102.7,1.001,ok
-drip drip,MKwI2DLtPos,ckW6tqVuvYc,15,15,82.9,80.6,1.025,ok
-EMOTIONS,Gz-ulMPi8R8,lXDPKBVXVgU,15,15,120.6,121.5,0.989,ok
-FAMILY LIFE,uGvmLs3uBys,NEgJG19P0uw,15,15,77.1,76.0,1.012,ok
-enter 🇧🇹BHUTAN🇧🇹,ef1zAYI6Akg,dPuyFU3T2Hg,15,15,77.4,46.7,1.424,too dark
-FATHER SAID:,I0HeJAlbtY4,8-656HNLAO4,13,13,91.0,91.1,0.999,ok
-FISH n‘ PISS,UbZzwqQ1ocw,0apHF3mNDac,6,6,94.5,94.7,0.998,ok
-Fly over Kamchatka,6L-z22_WnvA,c-rqUkjdxk0,144,145,117.1,117.4,0.996,ok
-FORCED adjustment,UvrS8IpQSl8,8k6_LMfbMiM,15,15,113.4,114.1,0.993,ok
+DPRK / Swiss Yodeling over Pyongyang,4sgXo0I4uTI,u0JhthQKRhY,143,143,109.8,109.2,1.007,ok
+DPRK / TRADITIONAL DANCE,y81sU3NL3Fo,rKXO40z_6P4,62,62,115.2,115.5,0.996,ok
+"DRAWING PRACTISE, DPRK",lCpwATzkfMA,WDUOdzD7iR0,117,117,101.3,101.3,0.999,ok
+drip drip,MKwI2DLtPos,ckW6tqVuvYc,15,15,81.3,80.1,1.012,ok
+EMOTIONS,Gz-ulMPi8R8,lXDPKBVXVgU,15,15,88.3,88.0,1.003,ok
+FAMILY LIFE,uGvmLs3uBys,NEgJG19P0uw,15,15,66.9,65.0,1.021,ok
+enter 🇧🇹BHUTAN🇧🇹,ef1zAYI6Akg,dPuyFU3T2Hg,15,15,68.3,68.2,1.001,ok
+FATHER SAID:,I0HeJAlbtY4,8-656HNLAO4,13,13,80.9,81.0,0.999,ok
+FISH n‘ PISS,UbZzwqQ1ocw,0apHF3mNDac,6,6,74.5,74.6,0.998,ok
+Fly over Kamchatka,6L-z22_WnvA,c-rqUkjdxk0,144,145,115.3,115.1,1.003,ok
+FORCED adjustment,UvrS8IpQSl8,8k6_LMfbMiM,15,15,91.0,89.4,1.017,ok
 DPRK / Hero to Zero / eyes wide - mouth shut,NyUEAixkcfQ,Y6gWfXoTH9M,3676,3676,116.1,115.4,1.007,ok
 fucking good KAMCHATKA – kurva jó (Hungarian Edition),XtzTRGmGWuM,-rNd-pElc6s,2017.88,,,,,error: ERROR: [youtube] -rNd-pElc6s: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies
 GAZA / 35 Million Dollars in a Suitcase – Gaza in Pain,lA-HJkXDE2A,PKNfogo5kyE,,,,,,error: ERROR: [youtube] lA-HJkXDE2A: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies
 Fundaziun Da Vaz – Ein Einblick,mlPRxM0RY3E,SDyTrVeEsPM,486,486,118.3,123.6,0.943,too bright
-"GIRL'S CHOIR, DPRK",m4j94BSQMp4,ygd0y24iPcQ,257,257,108.6,109.1,0.995,ok
-GRILLED PIG,TXE3bBaK8zY,otJ58Ik1ElY,12,12,92.0,92.1,0.999,ok
+"GIRL'S CHOIR, DPRK",m4j94BSQMp4,ygd0y24iPcQ,257,257,108.7,109.8,0.988,ok
+GRILLED PIG,TXE3bBaK8zY,otJ58Ik1ElY,12,12,80.1,80.2,1.000,ok
 FILMTIME – MTV m2 Hungarian Television,hH4mTkFUKdg,dJAybqPxKfw,3143,3143,74.2,72.7,1.017,ok
-Hairdresser in Georgia,kIIFdZrQuTQ,0DD5phUDsuo,139,139,109.2,109.5,0.997,ok
-hard BEAT,8AW2b8VvDtk,EKOOw93eJzk,15,15,85.3,86.3,0.990,ok
-HELLO 👋 HELLO,BLP5KBjSHaU,CTLBFJeh5ig,15,15,62.2,61.1,1.013,ok
+Hairdresser in Georgia,kIIFdZrQuTQ,0DD5phUDsuo,139,139,109.4,109.6,0.998,ok
+hard BEAT,8AW2b8VvDtk,EKOOw93eJzk,15,15,75.2,75.3,0.999,ok
+HELLO 👋 HELLO,BLP5KBjSHaU,CTLBFJeh5ig,15,15,60.3,59.5,1.010,ok
 fucking good KAMCHATKA – Ballett für Zwei Fischdiebe (Deutsche Edition),rxHoEF73O5k,6qgf1ve82bk,2003.4,,,,,error: ERROR: [youtube] 6qgf1ve82bk: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies
 HEY 🦛 HEY,pi9sOSMrEqY,zq7Hce5WrKg,15,15,97.3,98.7,0.985,ok
 How do you do in DPRK?,td5h1Gcx0gg,EUl60qxR980,55,55,120.5,117.9,1.029,ok
@@ -208,7 +208,7 @@ VERGANGENHEIT als VERMÄCHTNIS – work in progress 1.0,u9LHBYxyj5w,aXnqLQMqkfM,
 😴DREAM 🛌WORLD😴,iLdhxG2KPoM,tgxob6TgOdg,15,15,78.8,78.8,1.000,ok
 🙂CHICKEN🐓WORLD🙂,eaeJozXNBPA,66QMN8bgCHQ,15,15,73.3,74.2,0.990,ok
 Sort of Organic,j8qYkAzhyQg,5izweTogeP8,15,15,110.8,108.9,1.021,ok
-🦜🐈🐛🪰🦅🐒🐸,hFL_Ct-qBRI,lZio59r1fbE,15,15,65.5,63.8,1.020,ok
+052ad ITZHAK FREY / Gedanken zu Gebildeten Menschen / Erdbeben / FC Barcelona - D,B3p6iPx0EM0,lZio59r1fbE,84,15,107.2,84.1,,duration mismatch
 CRASH & CREATE,3GBaRGYL-1E,uSkw9cGaSd8,15,15,92.1,91.6,1.006,ok
 LE MONDE DE JÜRG DA VAZ,vdJOMp68o40,rM03kCk9qeE,15,15,126.3,126.1,1.002,ok
 PECK🐔the🐔PAD,A4fZix5sx_I,GBPhmmF9qnw,15,15,88.9,89.5,0.994,ok
