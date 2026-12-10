@@ -780,6 +780,41 @@ fn append_upload_log(
     Ok(())
 }
 
+/// RFC 2047 encoded-words (`=?UTF-8?B?...?=`) for a header value with non-ASCII text.
+/// Split on character boundaries so each word stays under the 75-char limit,
+/// folded onto continuation lines.
+fn encode_header(value: &str) -> String {
+    if value.is_ascii() {
+        return value.to_string();
+    }
+    let mut words = Vec::new();
+    let mut chunk = String::new();
+    for c in value.chars() {
+        if chunk.len() + c.len_utf8() > 45 {
+            words.push(format!("=?UTF-8?B?{}?=", base64_encode(chunk.as_bytes())));
+            chunk.clear();
+        }
+        chunk.push(c);
+    }
+    if !chunk.is_empty() {
+        words.push(format!("=?UTF-8?B?{}?=", base64_encode(chunk.as_bytes())));
+    }
+    words.join("\r\n ")
+}
+
+fn base64_encode(data: &[u8]) -> String {
+    const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity((data.len() + 2) / 3 * 4);
+    for c in data.chunks(3) {
+        let n = (c[0] as u32) << 16 | (*c.get(1).unwrap_or(&0) as u32) << 8 | *c.get(2).unwrap_or(&0) as u32;
+        out.push(T[(n >> 18 & 63) as usize] as char);
+        out.push(T[(n >> 12 & 63) as usize] as char);
+        out.push(if c.len() > 1 { T[(n >> 6 & 63) as usize] as char } else { '=' });
+        out.push(if c.len() > 2 { T[(n & 63) as usize] as char } else { '=' });
+    }
+    out
+}
+
 async fn send_email(
     gmail: &Gmail<HttpsConnector<HttpConnector>>,
     to_email: &str,
@@ -818,10 +853,12 @@ async fn send_email(
         title, original_url, enhanced_url
     );
 
-    // Build RFC 2822 email
+    // Build RFC 2822 email. Headers must be 7-bit: a raw UTF-8 subject showed up in
+    // Gmail as "ELÃ‰G!" for "ELÉG!" (2026-12-10), so it is RFC 2047-encoded.
     let email_raw = format!(
-        "To: {}\r\nSubject: {}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n{}",
-        to_email, subject, body
+        "To: {}\r\nSubject: {}\r\nMIME-Version: 1.0\r\n\
+         Content-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n{}",
+        to_email, encode_header(&subject), body
     );
 
     let msg = Message::default();
@@ -836,5 +873,22 @@ async fn send_email(
     {
         Ok(_) => println!("Email sent to {}", to_email),
         Err(e) => eprintln!("Warning: Could not send email: {}", e),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn header_encoding() {
+        assert_eq!(encode_header("plain ascii"), "plain ascii");
+        let enc = encode_header("[completed] 070c / KMARA - ELÉG! / ROZSAS FORRADALOM (Enhanced 4K)");
+        assert!(enc.is_ascii());
+        assert!(enc.lines().all(|l| l.trim_start().len() <= 75));
+        assert_eq!(base64_encode("ELÉG!".as_bytes()), "RUzDiUch");
+        assert_eq!(base64_encode(b"a"), "YQ==");
+        assert_eq!(base64_encode(b"ab"), "YWI=");
+        println!("{}", enc);
     }
 }
