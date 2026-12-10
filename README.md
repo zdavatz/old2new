@@ -252,6 +252,27 @@ python3 enhance_gpu.py "<youtube-url>" [scale] --job-name "Movie_Title"
 
 Enhanced videos are saved as `jobs/<video_id>/<video_id>_<scale>x.mkv` using libx264 with CRF 18 (visually lossless) and `-preset medium`. Auto brightness matching ensures the enhanced video has the same average brightness as the original (Real-ESRGAN can make videos too bright). We tested `-preset slow` vs `medium` — at CRF 18 the visual quality is identical (both are visually lossless). `slow` produces ~15% smaller files by searching harder for compression efficiency, but YouTube re-encodes all uploads anyway, making the smaller file size pointless. `medium` is ~2x faster for encoding, saving ~1h on 4K 50fps videos (e.g. 11566 frames at 3840x2160).
 
+#### Brightness matching bug (fixed 2026-12-10)
+
+Until 2026-12-10 `gpu_scheduler`'s brightness matching was wrong twice over:
+
+1. **Wrong reference frames.** It compared 10 output frames with 10 frames from `frames_in/` — but in single-GPU mode `upscale.py` deletes every input frame except the last 10 (kept for the dashboard's compare view). So it measured the film's *closing* frames, usually a black fade, against output frames from across the whole film.
+2. **Inverted direction.** ffmpeg's `eq=gamma=g` computes `out = in^(1/g)`, so `g > 1` brightens; the formula `ln(in)/ln(out)` had it backwards.
+
+070c KMARA (re-enhanced 2026-12-09) shows both: closing frames at luma 16.5, output average 86 → gamma 2.5, clamped to 2.0 → the whole upload `Z6KPFqigav8` came out at 140 instead of 86.
+Now 20 output frames (first/last 5% skipped) are paired with **the same frame decoded from the source video** (`<id>.mkv`, frame N ↔ `(N-1)/fps`), `gamma = ln(out)/ln(src)`, clamped to 0.67–1.5; no source or fewer than 10 pairs → no correction.
+
+Tools for the uploads made before the fix:
+
+```bash
+./check_brightness.py [--jobs 4] [--only ID,ID]   # → csv/brightness_check.csv
+./fix_brightness.sh <enhanced-id> <original-id> <gamma>   # on a cloud CPU instance
+```
+
+`check_brightness.py` downloads original + Enhanced 4K of every row of `csv/davaz_enhanced_list.csv` at the lowest resolution, samples one frame every 10 s, and records the mean luma of both plus `fix_gamma` — the `eq=gamma=` that maps the Enhanced 4K back onto the original. Verdict `ok` = within 4 luma levels; `duration mismatch` = the row points at a different/truncated upload. Resumable; failed downloads are retried on the next run. First half of the list (2026-12-10): 107 ok, only 3 off (enter BHUTAN 77→47, 046b EGYENSULYBAN 102→111, 039b Kazakh Television 95→90) — the bug only bites hard when a film ends far darker or brighter than its average.
+
+`fix_brightness.sh` needs no GPU: it downloads the Enhanced 4K's best rendition (YouTube serves 2160p VP9, ~2 GB for 30 min), checks it is complete, re-encodes every frame with the inverse gamma (libx264 CRF 18) and uploads it as `<original title> (Enhanced 4K v1)` with the original's description and tags. On a Ryzen 9 9950X (vast.ai, $0.16/h) a 30-minute film re-encodes at ~45–60 fps, i.e. ~15 min. It does **not** destroy the instance afterwards.
+
 For example:
 
 ```
