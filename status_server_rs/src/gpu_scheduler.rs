@@ -254,16 +254,17 @@ fn reassemble(cfg: &Cfg, vid: &Video) -> bool {
             .status();
     }
 
-    // Brightness matching
-    let vf_filter = get_brightness_filter(&fi_dir, &fo_dir);
+    let input_mkv = work_dir.join(format!("{}.mkv", vid.id));
+    let fps_str = get_video_fps(&input_mkv);
+
+    // Brightness matching — reference frames come from the source video, not frames_in
+    let vf_filter = get_brightness_filter(&fo_dir, &input_mkv, &fps_str);
 
     // Reassemble
-    let input_mkv = work_dir.join(format!("{}.mkv", vid.id));
     let output_mkv = work_dir.join(format!("{}_{}{}.mkv", vid.id, vid.scale, "x"));
     if output_mkv.exists() { let _ = fs::remove_file(&output_mkv); }
 
     let fo_pattern = format!("{}/frame_%08d.png", fo_dir.display());
-    let fps_str = get_video_fps(&input_mkv);
     eprintln!("[{}] ffmpeg reassembly (fps={})...", vid.id, fps_str);
 
     let mut ffmpeg_args = vec!["-y", "-framerate", &fps_str, "-i", &fo_pattern];
@@ -330,31 +331,65 @@ fn get_video_fps(path: &Path) -> String {
     "25".to_string()
 }
 
-fn get_brightness_filter(fi_dir: &Path, fo_dir: &Path) -> String {
+/// Gamma filter that matches the upscaled frames' brightness to the source video.
+///
+/// Each sampled output frame is compared with the *same* frame decoded from the source
+/// video (frame N ↔ timestamp (N-1)/fps). It must not read `frames_in`: in single-GPU mode
+/// upscale.py deletes every input frame except the last 10, so `frames_in` holds only the
+/// film's final frames — usually a black fade — and comparing those against output frames
+/// spread over the whole film read as "output far too bright" and applied the maximum
+/// brightening (gamma 2.0) to every frame (070c KMARA, 2026-12-10, avg luma 86 → 140).
+/// Without the source video or enough pairs, no correction is applied.
+fn get_brightness_filter(fo_dir: &Path, input_mkv: &Path, fps: &str) -> String {
+    if !input_mkv.exists() {
+        eprintln!("[brightness] no source video — skipping brightness matching");
+        return String::new();
+    }
     let script = r#"
-import cv2, os, sys, glob, numpy as np
-fi = sorted(glob.glob(os.path.join(sys.argv[1], 'frame_*.png')))
-fo = sorted(glob.glob(os.path.join(sys.argv[2], 'frame_*.png')))
-if not fi or not fo:
+import cv2, os, re, sys, glob, subprocess, numpy as np
+fo_dir, src, fps = sys.argv[1], sys.argv[2], float(sys.argv[3])
+fo = sorted(glob.glob(os.path.join(fo_dir, 'frame_*.png')))
+if len(fo) < 20 or fps <= 0:
     sys.exit(0)
-step_i = max(1, len(fi) // 10)
-step_o = max(1, len(fo) // 10)
-samples_i = fi[::step_i][:10]
-samples_o = fo[::step_o][:10]
-avg_i = np.mean([cv2.cvtColor(cv2.imread(f), cv2.COLOR_BGR2GRAY).mean() for f in samples_i])
-avg_o = np.mean([cv2.cvtColor(cv2.imread(f), cv2.COLOR_BGR2GRAY).mean() for f in samples_o])
-if avg_o > 0 and abs(avg_i - avg_o) > 2:
-    gamma = np.log(avg_i / 255.0) / np.log(avg_o / 255.0)
-    gamma = max(0.5, min(2.0, gamma))
+# 20 samples spread over the film, skipping the first/last 5% (fades, titles)
+lo, hi = len(fo) // 20, len(fo) - len(fo) // 20
+picks = [fo[lo + (hi - lo) * k // 20] for k in range(20)]
+src_means, out_means = [], []
+for path in picks:
+    m = re.search(r'frame_(\d+)\.png$', path)
+    if not m:
+        continue
+    ts = (int(m.group(1)) - 1) / fps
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % ts, '-i', src, '-frames:v', '1',
+                        '-f', 'image2pipe', '-vcodec', 'png', '-'], capture_output=True, timeout=60)
+    if r.returncode != 0 or not r.stdout:
+        continue
+    s_img = cv2.imdecode(np.frombuffer(r.stdout, np.uint8), cv2.IMREAD_GRAYSCALE)
+    o_img = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+    if s_img is None or o_img is None:
+        continue
+    src_means.append(s_img.mean()); out_means.append(o_img.mean())
+print('pairs=%d src=%.1f out=%.1f' % (len(src_means), np.mean(src_means or [0]), np.mean(out_means or [0])), file=sys.stderr)
+if len(src_means) < 10:
+    sys.exit(0)
+avg_s, avg_o = np.mean(src_means), np.mean(out_means)
+if 0 < avg_o < 255 and 0 < avg_s < 255 and abs(avg_s - avg_o) > 2:
+    gamma = np.log(avg_o / 255.0) / np.log(avg_s / 255.0)
+    gamma = max(0.67, min(1.5, gamma))
     if abs(gamma - 1.0) > 0.01:
         print("eq=gamma=%.4f" % gamma)
 "#;
     let out = Command::new("python3")
         .args(&["-c", script,
-            &fi_dir.to_string_lossy().to_string(),
-            &fo_dir.to_string_lossy().to_string()])
+            &fo_dir.to_string_lossy().to_string(),
+            &input_mkv.to_string_lossy().to_string(),
+            fps])
         .output().ok();
     if let Some(o) = out {
+        let err = String::from_utf8_lossy(&o.stderr);
+        if let Some(line) = err.lines().find(|l| l.starts_with("pairs=")) {
+            eprintln!("[brightness] {}", line);
+        }
         let s = String::from_utf8_lossy(&o.stdout).trim().to_string();
         if !s.is_empty() {
             eprintln!("[brightness] filter: {}", s);
