@@ -12,6 +12,7 @@ back onto the original's (ffmpeg: out = in^(1/gamma), so fix_gamma = ln(enh)/ln(
 
 Stdlib only. Resumable: rows already in the output CSV are skipped.
 Usage: ./check_brightness.py [--out csv/brightness_check.csv] [--jobs 3] [--only ID,ID]
+       --only re-measures those rows even if already done (replacing their result).
 """
 import argparse, csv, math, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -36,8 +37,16 @@ def measure(yt_id, tmp):
         raise RuntimeError((r.stderr.strip().splitlines() or ["download failed"])[-1][:120])
     path = os.path.join(tmp, files[0])
     try:
+        # 1 frame/10 s, but at least ~30 samples: a 15 s short at 1/10 gave 2 frames,
+        # and "enter BHUTAN" was flagged 77→47 while both versions look identical
+        pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                             "-of", "csv=p=0", path], capture_output=True, text=True)
+        try:
+            rate = min(5.0, max(0.1, 30.0 / float(pr.stdout.strip())))
+        except ValueError:
+            rate = 0.1
         r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-vf",
-                            "fps=1/10,scale=160:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+                            "fps=%.4f,scale=160:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG" % rate,
                             "-f", "null", "-"], capture_output=True, text=True, timeout=1800)
         ys = [float(v) for v in re.findall(r"YAVG=([\d.]+)", r.stderr)]
         d = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r.stderr)
@@ -87,7 +96,7 @@ def main():
         rows = [r for r in csv.DictReader(f)
                 if vid(r["Original"]) and vid(r["Enhanced 4K"])
                 and vid(r["Original"]) != vid(r["Enhanced 4K"])
-                and vid(r["Enhanced 4K"]) not in done
+                and (vid(r["Enhanced 4K"]) not in done or vid(r["Enhanced 4K"]) in only)
                 and (not only or vid(r["Enhanced 4K"]) in only)]
     print("%d rows to check (%d already done)" % (len(rows), len(done)), flush=True)
 
@@ -95,7 +104,8 @@ def main():
     existing = []
     if os.path.exists(a.out):
         with open(a.out, newline="") as f:
-            existing = [r for r in csv.DictReader(f) if not r["verdict"].startswith("error")]
+            existing = [r for r in csv.DictReader(f) if not r["verdict"].startswith("error")
+                        and r["enhanced"] not in only]
     with open(a.out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
