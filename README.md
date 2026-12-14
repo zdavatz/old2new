@@ -601,6 +601,11 @@ Two ways a `--random-short` run can end without posting, both seen on 2026-10-08
   them; clear the cell to put a row back. Marked on 2026-12-02: `iXI4RQ7vrH4` (017 SIKKIM
   Stories), `d6fMr8xD374` (072a CHADOR CONDOM COFFEESHOP), `DqhK5Mm4Ido` (072b KOPFTUCH
   PARISER KAFFEEHAUS) and `1pUDVop1Cm8` (Base Camp Everest).
+  **Update 2026-12-14:** no row is marked any more. All four had a second, full-length
+  Enhanced 4K upload on the channel, as did 051a MISHA and KAMCHATKA – Two Poachers (empty
+  Enhanced cell); the six rows now point there. Search the channel's uploads by title before
+  marking a row or enhancing a video again. Only *Pick and Pen* (`d6ph7n4k35Y`) has no Enhanced
+  4K; its original is already 2700x2160.
 
 ### Long videos: post the first 30 minutes
 
