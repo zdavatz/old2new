@@ -85,6 +85,13 @@ struct Cli {
     #[arg(long)]
     trim: bool,
 
+    /// Post to LinkedIn again even though the video is already there: picks
+    /// (and dedups) against the X log instead, so with --random-short --twitter
+    /// it works through the videos still missing on X and gives each one a
+    /// second LinkedIn post. Added 2026-12-17, once every video was on LinkedIn.
+    #[arg(long)]
+    repost: bool,
+
     /// List all previously uploaded videos
     #[arg(long)]
     list: bool,
@@ -874,7 +881,7 @@ async fn main() {
 
     // Dedup set: in twitter-only mode dedup against the X log, otherwise the
     // LinkedIn log (the primary gate for the combined / LinkedIn-only flows).
-    let uploaded_ids = if cli.twitter_only {
+    let uploaded_ids = if cli.twitter_only || cli.repost {
         load_twitter_uploaded_ids()
     } else {
         load_uploaded_ids()

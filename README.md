@@ -607,6 +607,16 @@ Two ways a `--random-short` run can end without posting, both seen on 2026-10-08
   marking a row or enhancing a video again. Only *Pick and Pen* (`d6ph7n4k35Y`) has no Enhanced
   4K; its original is already 2700x2160.
 
+### Second LinkedIn round: `--repost`
+
+By 2026-12-16 every available video was on LinkedIn, while ~20 shorts were still missing on X. `--repost` makes the picker and the duplicate check use the X log instead of the LinkedIn log, so
+
+```bash
+li_push --random-short --twitter --repost
+```
+
+posts a video that is not yet on X to both platforms, giving it a second LinkedIn post. Without `--repost` an exhausted LinkedIn pool exits 0 with `All N videos already uploaded to LinkedIn!` and posts nothing.
+
 ### Long videos: post the first 30 minutes
 
 All 118 shorts in `csv/davaz_enhanced_list.csv` were on LinkedIn by 2026-08-31, so
