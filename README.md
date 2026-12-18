@@ -469,6 +469,27 @@ cargo build --release
 
 Releases: push a tag `create-shorts-vX.Y.Z` from `main` and the workflow at `.github/workflows/create-shorts-release.yml` builds Linux + Windows binaries plus a notarized macOS universal DMG (Developer ID signed, hardened runtime, stapled via `notarytool`). Requires repo secrets: `MACOS_DEVELOPER_ID_CERTIFICATE`, `MACOS_DEVELOPER_ID_CERTIFICATE_PASSWORD`, `APPLE_API_KEY_P8`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER_ID`. Without those, the DMG ships unsigned.
 
+### Upload Any Video File to YouTube
+
+`yt_upload_file.py` uploads a local file with a title of your choice (no "(Enhanced 4K)" naming) — e.g. a master delivered via SwissTransfer. Run with the venv that has the Google libraries (`venv/bin/python`).
+
+```bash
+# One-time: authorize (prints a URL; sign in as juerg@davaz.com, pick the channel, e.g. @gozipa)
+venv/bin/python yt_upload_file.py auth
+# Browser on another machine? Paste its final http://localhost:8095/?... address into curl here:
+curl "http://localhost:8095/?state=...&code=..."
+
+# Upload (private by default), then publish once checked
+venv/bin/python yt_upload_file.py upload master.mp4 --title "China Century 21 – 22 Essays (4K Master)"
+venv/bin/python yt_upload_file.py public HOhFM9UuRtc
+```
+
+The token (`auth/youtube_upload_token_juerg.json`) carries the `youtube` scope as well as `youtube.upload`, since upload alone cannot change a video's privacy afterwards. The channel is whichever one is chosen in Google's account dialog; `auth` prints it.
+
+**Downloading from SwissTransfer** (`https://www.swisstransfer.com/dl/<link>`): the page embeds the file list as JSON (`<script data-page="app">` → `props.transfer.files`). `https://www.swisstransfer.com/api/1/links/<link>/files/<file>` returns a signed download URL that is valid for one hour, so request a new one before resuming with `curl -C -`.
+
+**Notify by mail with `gmail_send.py` only** (never the Gmail web/MCP compose path, which rewrites links to `google.com/url?q=…`). On a new machine copy `client_secret_gmail.json` (project `fundaziun-davaz`) over first, otherwise the script falls back to the internal-only `client_secret.json` and Google answers `403 org_internal`.
+
 ### TikTok Upload
 
 ```bash
