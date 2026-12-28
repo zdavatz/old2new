@@ -73,7 +73,7 @@ echo "  Queue: $(ls /root/json/*.json 2>/dev/null | wc -l) JSON files"
 
 echo ""
 echo "=== Starting status_server ==="
-nohup ./status_server >> /root/status_server.log 2>&1 &
+nohup ./status_server >> /root/status_server.log 2>&1 < /dev/null &
 echo $! > /root/status_server.pid
 sleep 2
 if kill -0 $(cat /root/status_server.pid) 2>/dev/null; then
@@ -91,7 +91,7 @@ fi
 echo ""
 echo "=== Starting preparer ==="
 if [[ -x /root/preparer ]]; then
-    nohup ./preparer >> /root/preparer.log 2>&1 &
+    nohup ./preparer >> /root/preparer.log 2>&1 < /dev/null &
     echo $! > /root/preparer.pid
     sleep 1
     if kill -0 $(cat /root/preparer.pid) 2>/dev/null; then
@@ -105,19 +105,19 @@ fi
 
 # Start gpu_scheduler (upscale + reassemble)
 if [[ -x /root/gpu_scheduler ]]; then
-    nohup ./gpu_scheduler "$NUM_GPUS" >> /root/scheduler.log 2>&1 &
+    nohup ./gpu_scheduler "$NUM_GPUS" >> /root/scheduler.log 2>&1 < /dev/null &
     echo $! > /root/gpu_scheduler.pid
     sleep 2
     if kill -0 $(cat /root/gpu_scheduler.pid) 2>/dev/null; then
         echo "  OK — $NUM_GPUS GPUs via gpu_scheduler (PID $(cat /root/gpu_scheduler.pid))"
     else
         echo "  gpu_scheduler FAILED, falling back to multi_gpu_queue.sh"
-        nohup ./multi_gpu_queue.sh "$NUM_GPUS" >> /root/enhance.log 2>&1 &
+        nohup ./multi_gpu_queue.sh "$NUM_GPUS" >> /root/enhance.log 2>&1 < /dev/null &
         sleep 2
         echo "  Fallback OK (PID $(pgrep -f multi_gpu_queue | head -1))"
     fi
 else
-    nohup ./multi_gpu_queue.sh "$NUM_GPUS" >> /root/enhance.log 2>&1 &
+    nohup ./multi_gpu_queue.sh "$NUM_GPUS" >> /root/enhance.log 2>&1 < /dev/null &
     sleep 2
     if pgrep -f multi_gpu_queue > /dev/null; then
         echo "  OK — $NUM_GPUS GPUs (PID $(pgrep -f multi_gpu_queue | head -1))"
@@ -129,7 +129,7 @@ fi
 echo ""
 echo "=== Starting youtube_upload --watch ==="
 if [[ -x /root/youtube_upload ]]; then
-    nohup ./youtube_upload --watch >> /root/upload.log 2>&1 &
+    nohup ./youtube_upload --watch >> /root/upload.log 2>&1 < /dev/null &
     echo $! > /root/youtube_upload.pid
     sleep 1
     if kill -0 $(cat /root/youtube_upload.pid) 2>/dev/null; then
