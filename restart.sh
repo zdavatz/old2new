@@ -13,7 +13,7 @@ NUM_GPUS="${1:-}"
 
 echo "=== Killing all processes ==="
 # Kill by PID files first (reliable)
-for pidfile in /root/status_server.pid /root/gpu_scheduler.pid /root/preparer.pid /root/youtube_upload.pid; do
+for pidfile in /root/status_server.pid /root/gpu_scheduler.pid /root/preparer.pid /root/youtube_upload.pid /root/self_destroy.pid; do
     if [[ -f "$pidfile" ]]; then
         PID=$(cat "$pidfile")
         kill -9 "$PID" 2>/dev/null && echo "  Killed $(basename $pidfile .pid) (PID $PID)"
@@ -21,7 +21,7 @@ for pidfile in /root/status_server.pid /root/gpu_scheduler.pid /root/preparer.pi
     fi
 done
 # Also kill any remaining processes not tracked by PID files
-PIDS=$(pgrep -f 'status_server|gpu_scheduler|preparer|multi_gpu_queue|enhance.sh|/root/enhance|enhance_gpu.py|upscale.py|youtube_upload|korea_single' 2>/dev/null | grep -v "^$$\$" || true)
+PIDS=$(pgrep -f 'status_server|gpu_scheduler|preparer|multi_gpu_queue|enhance.sh|/root/enhance|enhance_gpu.py|upscale.py|youtube_upload|korea_single|self_destroy' 2>/dev/null | grep -v "^$$\$" || true)
 if [[ -n "$PIDS" ]]; then
     echo "$PIDS" | xargs kill -9 2>/dev/null
     echo "  Killed remaining: $PIDS"
@@ -139,6 +139,17 @@ if [[ -x /root/youtube_upload ]]; then
     fi
 else
     echo "  youtube_upload binary not found — upload must be done manually"
+fi
+
+echo ""
+echo "=== Starting self_destroy.sh ==="
+# Destroys the instance once every job is uploaded (needs .vast_api_key + instance id)
+if [[ -x /root/self_destroy.sh && -s /root/.vast_api_key ]]; then
+    nohup ./self_destroy.sh >> /root/self_destroy.log 2>&1 < /dev/null &
+    echo $! > /root/self_destroy.pid
+    echo "  OK (PID $(cat /root/self_destroy.pid)) — instance destroys itself when the queue is done"
+else
+    echo "  not started (no /root/self_destroy.sh or /root/.vast_api_key) — destroy the instance by hand"
 fi
 
 echo ""

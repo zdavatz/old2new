@@ -97,7 +97,7 @@ while [[ $# -gt 0 ]]; do
             done
 
             # Also upload scripts (no harm, they're only used on next queue start)
-            $UPD_SCP "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/multi_gpu_queue.sh" root@"$UPD_HOST":/root/ 2>/dev/null
+            $UPD_SCP "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/multi_gpu_queue.sh" "$SCRIPT_DIR/self_destroy.sh" root@"$UPD_HOST":/root/ 2>/dev/null
             echo "  Scripts uploaded"
 
             # Replace binaries and restart only status_server
@@ -137,7 +137,7 @@ if pgrep -x status_server > /dev/null; then echo "status_server restarted"; else
                 SOFT_SSH="ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 root@$SOFT_HOST -p $SOFT_PORT"
 
                 # Upload scripts (overwrite — takes effect on next queue cycle)
-                $SOFT_SCP "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/multi_gpu_queue.sh" "$SCRIPT_DIR/restart.sh" root@"$SOFT_HOST":/root/ 2>/dev/null
+                $SOFT_SCP "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/multi_gpu_queue.sh" "$SCRIPT_DIR/self_destroy.sh" "$SCRIPT_DIR/restart.sh" root@"$SOFT_HOST":/root/ 2>/dev/null
                 echo "  Scripts uploaded"
 
                 # Upload Rust binaries as .new (won't replace running binary)
@@ -328,7 +328,7 @@ except:
             fi
 
             # Step 1: Upload everything first (while old processes still run)
-            $UPD_SCP "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/multi_gpu_queue.sh" "$SCRIPT_DIR/restart.sh" root@"$UPD_HOST":/root/ 2>/dev/null
+            $UPD_SCP "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/multi_gpu_queue.sh" "$SCRIPT_DIR/self_destroy.sh" "$SCRIPT_DIR/restart.sh" root@"$UPD_HOST":/root/ 2>/dev/null
             echo "  Scripts uploaded"
             for bin in status_server_rs/target/release/status_server status_server_rs/target/release/rebalance_calc status_server_rs/target/release/frame_gap_check status_server_rs/target/release/enhance status_server_rs/target/release/gpu_scheduler status_server_rs/target/release/preparer youtube_upload_rs/target/release/youtube_upload; do
                 if src=$(linux_bin "$bin"); then
@@ -361,7 +361,7 @@ except:
             RB_SSH="ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 root@$RB_HOST -p $RB_PORT"
 
             # Upload latest scripts + rebalance.sh
-            $RB_SCP "$SCRIPT_DIR/rebalance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/multi_gpu_queue.sh" "$SCRIPT_DIR/restart.sh" root@"$RB_HOST":/root/ 2>/dev/null
+            $RB_SCP "$SCRIPT_DIR/rebalance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/multi_gpu_queue.sh" "$SCRIPT_DIR/self_destroy.sh" "$SCRIPT_DIR/restart.sh" root@"$RB_HOST":/root/ 2>/dev/null
             $RB_SSH 'chmod +x /root/rebalance.sh /root/restart.sh /root/enhance.sh /root/multi_gpu_queue.sh' 2>/dev/null
             echo "  Scripts uploaded"
 
@@ -1395,7 +1395,7 @@ echo ""
 echo "=== Deploying ==="
 
 # Scripts
-$SCP "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/multi_gpu_queue.sh" root@"$SSH_HOST":/root/ 2>/dev/null
+$SCP "$SCRIPT_DIR/enhance.sh" "$SCRIPT_DIR/upscale.py" "$SCRIPT_DIR/multi_gpu_queue.sh" "$SCRIPT_DIR/self_destroy.sh" root@"$SSH_HOST":/root/ 2>/dev/null
 echo "  Scripts deployed"
 
 # Rust binaries
@@ -1437,7 +1437,7 @@ $SSH "cat > /root/instance_meta.json << EOF
 {\"label\": \"davaz-$(echo "$GPU_NAME" | tr '[:upper:]' '[:lower:]')-${VIDEO_COUNT}vid\", \"location\": \"$OFFER_LOCATION\", \"cost_per_hr\": $OFFER_PRICE, \"provider\": \"vast.ai\", \"instance_id\": \"$INSTANCE_ID\"}
 EOF" 2>/dev/null
 
-$SSH 'chmod +x /root/enhance.sh /root/multi_gpu_queue.sh /root/status_server /root/youtube_upload 2>/dev/null' 2>/dev/null
+$SSH 'chmod +x /root/self_destroy.sh /root/enhance.sh /root/multi_gpu_queue.sh /root/status_server /root/youtube_upload 2>/dev/null' 2>/dev/null
 
 # ============================================================
 # Phase 9: Start processing

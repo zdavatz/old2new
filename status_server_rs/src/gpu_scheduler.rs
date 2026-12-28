@@ -419,20 +419,6 @@ fn has_unuploaded_mkvs(jobs_dir: &Path) -> bool {
         })
 }
 
-fn auto_destroy(cfg: &Cfg) {
-    let inst_id = fs::read_to_string(cfg.home.join("instance_meta.json")).ok()
-        .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
-        .and_then(|v| v.get("instance_id").and_then(|s| s.as_str().map(|s| s.to_string())));
-    let api_key = fs::read_to_string(cfg.home.join(".vast_api_key")).ok().map(|s| s.trim().to_string());
-    if let (Some(id), Some(key)) = (inst_id, api_key) {
-        eprintln!("[scheduler] Auto-destroying instance {}...", id);
-        let _ = Command::new("curl")
-            .args(&["-s", "-X", "PUT", &format!("https://console.vast.ai/api/v0/instances/{}/", id),
-                "-H", &format!("Authorization: Bearer {}", key), "-d", r#"{"state": "stopped"}"#])
-            .output();
-    }
-}
-
 fn main() {
     let args: Vec<String> = env::args().collect();
     let num_gpus = args.get(1).and_then(|s| s.parse().ok()).unwrap_or_else(|| {
@@ -473,12 +459,11 @@ fn main() {
                 thread::sleep(Duration::from_secs(15));
                 continue;
             }
-            eprintln!("[scheduler] Nothing to do. Auto-destroy in 10 min.");
-            thread::sleep(Duration::from_secs(600));
-            if find_ready_videos(&cfg).is_empty() && !has_unuploaded_mkvs(&cfg.jobs_dir) {
-                auto_destroy(&cfg);
-                return;
-            }
+            // Idle. Destroying the instance is self_destroy.sh's job (started by
+            // restart.sh): the old auto_destroy here never fired — the pgrep above
+            // always matches the youtube_upload/preparer daemons — and it only
+            // stopped the instance, which keeps billing its disk.
+            thread::sleep(Duration::from_secs(60));
             continue;
         }
 
