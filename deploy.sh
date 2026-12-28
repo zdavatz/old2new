@@ -374,8 +374,8 @@ except:
             # Use vast.ai proxy URL for dashboard
             RB_PROXY_HOST=""
             RB_PROXY_PORT=""
-            RB_PROXY_HOST=$(vastai show instance "$RB_ID" 2>/dev/null | tail -1 | awk '{print $10}')
-            RB_PROXY_PORT=$(vastai show instance "$RB_ID" 2>/dev/null | tail -1 | awk '{print $11}')
+            RB_PROXY_HOST=$(vastai show instance "$RB_ID" --raw 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('ssh_host') or '')" 2>/dev/null)
+            RB_PROXY_PORT=$(vastai show instance "$RB_ID" --raw 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('ssh_port') or '')" 2>/dev/null)
             if [[ "$RB_PROXY_HOST" == ssh*.vast.ai ]]; then
                 echo "  Dashboard: http://${RB_PROXY_HOST}:$((RB_PROXY_PORT + 1))/"
             else
@@ -1105,7 +1105,7 @@ SSH_HOST=""
 SSH_PORT=""
 for i in $(seq 1 60); do
     sleep 10
-    STATUS=$(vastai show instance "$INSTANCE_ID" 2>/dev/null | tail -1 | awk '{print $3}')
+    STATUS=$(vastai show instance "$INSTANCE_ID" --raw 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('actual_status') or '')" 2>/dev/null)
     STATUS_MSG=$(vastai show instance "$INSTANCE_ID" --raw 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('status_msg',''))" 2>/dev/null)
     SSH_URL=$(vastai ssh-url "$INSTANCE_ID" 2>/dev/null)
     if [[ "$STATUS" == "running" && -n "$SSH_URL" ]]; then
@@ -1443,8 +1443,8 @@ $SSH 'chmod +x /root/enhance.sh /root/multi_gpu_queue.sh /root/status_server /ro
 # Phase 9: Start processing
 # ============================================================
 # Get the vast.ai proxy host for dashboard URL (port+1 only works via proxy)
-PROXY_HOST=$(vastai show instance "$INSTANCE_ID" 2>/dev/null | tail -1 | awk '{print $10}')
-PROXY_PORT=$(vastai show instance "$INSTANCE_ID" 2>/dev/null | tail -1 | awk '{print $11}')
+PROXY_HOST=$(vastai show instance "$INSTANCE_ID" --raw 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('ssh_host') or '')" 2>/dev/null)
+PROXY_PORT=$(vastai show instance "$INSTANCE_ID" --raw 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('ssh_port') or '')" 2>/dev/null)
 DASHBOARD_PORT=$((PROXY_PORT + 1))
 if [[ "$PROXY_HOST" == ssh*.vast.ai ]]; then
     DASHBOARD_URL="http://${PROXY_HOST}:${DASHBOARD_PORT}/"
