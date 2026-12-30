@@ -640,7 +640,9 @@ By 2026-12-16 every available video was on LinkedIn, while ~20 shorts were still
 li_push --random-short --twitter --repost
 ```
 
-posts a video that is not yet on X to both platforms, giving it a second LinkedIn post. Without `--repost` an exhausted LinkedIn pool exits 0 with `All N videos already uploaded to LinkedIn!` and posts nothing.
+posts a video that is not yet on X to both platforms, giving it a second LinkedIn post. Without `--repost` an exhausted LinkedIn pool exits 0 with `All N videos already uploaded to LinkedIn!` and posts nothing. In a posting loop, match that exact line. `All shorts already uploaded — falling back to full-length videos.` is not the end of the pool, and a looser `All .* already` pattern stops on it.
+
+**Quote CSV titles that contain a comma.** `li_push` parses `csv/davaz_enhanced_list.csv` RFC 4180-style, so `"Iskola utca – magazin, MTV 03.12.1999"` must be in double quotes. Unquoted, every column shifts by one. On 2026-12-30 that post went out with `Original: MTV 03.12.1999` instead of a link and had to be patched (`PARTIAL_UPDATE`). Check new rows with Python's `csv` module: each row should have 5–6 fields and `Original` should start with `http`.
 
 ### Long videos: post the first 30 minutes
 
