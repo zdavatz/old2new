@@ -644,6 +644,10 @@ posts a video that is not yet on X to both platforms, giving it a second LinkedI
 
 **Quote CSV titles that contain a comma.** `li_push` parses `csv/davaz_enhanced_list.csv` RFC 4180-style, so `"Iskola utca – magazin, MTV 03.12.1999"` must be in double quotes. Unquoted, every column shifts by one. On 2026-12-30 that post went out with `Original: MTV 03.12.1999` instead of a link and had to be patched (`PARTIAL_UPDATE`). Check new rows with Python's `csv` module: each row should have 5–6 fields and `Original` should start with `http`.
 
+
+### Next round on both platforms: `--round N`
+
+All 274 videos were on LinkedIn and X by 2026-12-31. `li_push --random-short --twitter --round 2` starts the next pass. A video is eligible until the X log (`logs/li_push_twitter_log.jsonl`) holds it N times, and each post adds one more entry. Picking works as in the first round: random, shorts first, then full-length videos (trimmed past 30 min on LinkedIn and 2 min on X). When the round is done, `All N videos already uploaded to LinkedIn!` appears, and `--round 3` continues. X did not reject the repeated captions as duplicates.
 ### Long videos: post the first 30 minutes
 
 All 118 shorts in `csv/davaz_enhanced_list.csv` were on LinkedIn by 2026-08-31, so

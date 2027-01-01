@@ -92,6 +92,13 @@ struct Cli {
     #[arg(long)]
     repost: bool,
 
+    /// Posting round N (N >= 2): a video is eligible until the X log holds it
+    /// N times, so `--random-short --twitter --round 2` starts a second pass
+    /// over every video on both platforms once each is on X once (all 274 were
+    /// by 2026-12-31). Implies picking against the X log, like --repost.
+    #[arg(long)]
+    round: Option<usize>,
+
     /// List all previously uploaded videos
     #[arg(long)]
     list: bool,
@@ -384,6 +391,23 @@ fn load_twitter_uploaded_ids() -> std::collections::HashSet<String> {
         }
     }
     ids
+}
+
+/// IDs the X log already holds at least `n` times — "done" for round `n`.
+fn twitter_ids_posted_at_least(n: usize) -> std::collections::HashSet<String> {
+    let mut counts: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    if let Ok(data) = fs::read_to_string(twitter_log_path()) {
+        for line in data.lines() {
+            if let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) {
+                if let Some(yt_id) = entry["youtube_id"].as_str() {
+                    if !yt_id.is_empty() {
+                        *counts.entry(yt_id.to_string()).or_insert(0) += 1;
+                    }
+                }
+            }
+        }
+    }
+    counts.into_iter().filter(|(_, c)| *c >= n).map(|(id, _)| id).collect()
 }
 
 fn append_twitter_log(youtube_id: &str, title: &str, tweet_url: &str) {
@@ -881,7 +905,9 @@ async fn main() {
 
     // Dedup set: in twitter-only mode dedup against the X log, otherwise the
     // LinkedIn log (the primary gate for the combined / LinkedIn-only flows).
-    let uploaded_ids = if cli.twitter_only || cli.repost {
+    let uploaded_ids = if let Some(n) = cli.round {
+        twitter_ids_posted_at_least(n.max(1))
+    } else if cli.twitter_only || cli.repost {
         load_twitter_uploaded_ids()
     } else {
         load_uploaded_ids()
